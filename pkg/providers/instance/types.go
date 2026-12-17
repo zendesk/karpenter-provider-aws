@@ -231,7 +231,7 @@ func (b *CreateFleetInputBuilder) Build() *ec2.CreateFleetInput {
 	}
 	if b.capacityType == karpv1.CapacityTypeSpot {
 		input.SpotOptions = &ec2types.SpotOptionsRequest{
-			AllocationStrategy: lo.Ternary(b.overlay, ec2types.SpotAllocationStrategyCapacityOptimizedPrioritized, ec2types.SpotAllocationStrategyPriceCapacityOptimized),
+			AllocationStrategy: ec2types.SpotAllocationStrategyPriceCapacityOptimized,
 		}
 	} else if b.capacityReservationInterruptible {
 		input.ReservedCapacityOptions = &ec2types.ReservedCapacityOptionsRequest{
